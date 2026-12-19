@@ -2585,6 +2585,25 @@ html.dark .check-input[aria-invalid="true"] {
 
 .footer-meta {
   color: #d1d5db;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+}
+
+.footer-credit {
+  color: #9ca3af;
+}
+
+.footer-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer-credit a:hover,
+.footer-credit a:focus-visible {
+  color: #ffffff;
 }
 
 .mobile-whatsapp-cta {
