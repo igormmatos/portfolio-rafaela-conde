@@ -5,7 +5,7 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <meta
       name="description"
-      content="Conheça a trajetória da Dra. Rafaela Condé, com atuação em Direito Trabalhista e atendimento presencial em Juiz de Fora/MG e on-line em todo o Brasil."
+      content="Conheça a trajetória da Dra. Rafaela Condé, com atuação em Direito Trabalhista e de Trânsito e atendimento presencial em Juiz de Fora/MG e on-line em todo o Brasil."
     />
     <meta name="theme-color" content="#133E6B" />
     <link rel="canonical" href="https://rafaelaconde.adv.br/sobre/" />
@@ -38,15 +38,18 @@
       type="font/ttf"
       crossorigin
     />
-    <link href="../assets/css/styles.css?v=20261219-1" rel="stylesheet" />
+    <link href="../assets/css/styles.css?v=20261227-1" rel="stylesheet" />
     <script>
       (() => {
         const GA_ID = "G-N1Q726MW35";
         const ICONS_HREF = "https://fonts.googleapis.com/icon?family=Material+Icons+Outlined";
+        const analyticsEnabled = ["rafaelaconde.adv.br", "www.rafaelaconde.adv.br"].includes(window.location.hostname);
+        const contactPage = "about";
+        const directPositions = new Set(["header_desktop","header_mobile","hero","section_cta","footer","mobile_fixed"]);
         let didLoad = false;
         window.dataLayer = window.dataLayer || [];
         window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
-        window.gtag("js", new Date());
+        if (analyticsEnabled) window.gtag("js", new Date());
 
         const loadDeferredThirdParties = () => {
           if (didLoad) {
@@ -59,12 +62,12 @@
           iconsLink.href = ICONS_HREF;
           document.head.appendChild(iconsLink);
 
+          if (!analyticsEnabled || window["ga-disable-" + GA_ID] === true) return;
+          // Queue configuration before any custom event, even before gtag.js loads.
+          window.gtag("config", GA_ID, { transport_type: "beacon" });
           const gaScript = document.createElement("script");
           gaScript.async = true;
           gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
-          gaScript.onload = () => {
-            window.gtag("config", GA_ID, { transport_type: "beacon" });
-          };
           document.head.appendChild(gaScript);
         };
 
@@ -74,6 +77,28 @@
             window.removeEventListener(eventName, triggerLoad, interactionOptions);
           });
         };
+
+        // Only fixed, allowlisted metadata; never read form values or the link URL.
+        window.trackContactIntent = (position, route) => {
+          if (!analyticsEnabled || window["ga-disable-" + GA_ID] === true) return;
+          if (!((route === "direct" && directPositions.has(position)) ||
+                (route === "form" && position === "contact_form" && contactPage === "home"))) return;
+          try {
+            triggerLoad();
+            window.gtag("event", "contact_intent", {
+              send_to: GA_ID,
+              contact_page: contactPage,
+              cta_position: position,
+              contact_route: route
+            });
+          } catch (_) {
+            // Analytics must not interrupt contact navigation.
+          }
+        };
+        document.addEventListener("click", (event) => {
+          const link = event.target instanceof Element ? event.target.closest("a[data-analytics-cta]") : null;
+          if (link) window.trackContactIntent(link.dataset.analyticsCta, "direct");
+        }, true);
 
         const interactionEvents = ["pointerdown", "keydown", "touchstart", "scroll"];
         const interactionOptions = { passive: true, once: true };
@@ -136,6 +161,7 @@
         <nav aria-label="Navegação principal" class="desktop-nav">
           <a class="nav-link" href="../direito-trabalhista/">Trabalhista</a>
           <a class="nav-link" href="../direito-de-transito/">Trânsito</a>
+          <a class="nav-link" href="../artigos/">Artigos</a>
           <a aria-current="page" class="nav-link" href="../sobre/">Sobre</a>
           <a class="nav-link" href="../#contato">Contato</a>
           <button aria-label="Alternar tema" class="theme-toggle" id="theme-toggle" type="button">
@@ -154,6 +180,7 @@
       <nav aria-label="Navegação mobile" class="mobile-nav" id="mobile-nav">
         <a class="mobile-nav-link" href="../direito-trabalhista/">Trabalhista</a>
         <a class="mobile-nav-link" href="../direito-de-transito/">Trânsito</a>
+        <a class="mobile-nav-link" href="../artigos/">Artigos</a>
         <a aria-current="page" class="mobile-nav-link" href="../sobre/">Sobre</a>
         <a class="mobile-nav-link" href="../#contato">Contato</a>
       </nav>
@@ -169,12 +196,12 @@
                 Clareza no atendimento, proteção jurídica e escuta real
               </h1>
               <p class="page-hero-text">
-                Atuação principal em Direito Trabalhista, com leitura cuidadosa do contexto,
+                Atuação em Direito Trabalhista e Direito de Trânsito, com leitura cuidadosa do contexto,
                 comunicação objetiva sobre riscos e próximos passos, e atendimento presencial em
                 Juiz de Fora/MG ou on-line em todo o Brasil.
               </p>
               <div class="section-actions page-about-hero-actions">
-                <a
+                <a data-analytics-cta="hero"
                   class="btn btn-lg hero-primary-cta"
                   href="https://wa.me/5532998342555?text=Ol%C3%A1.%20Vi%20a%20p%C3%A1gina%20Sobre%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o%20inicial%20sobre%20%5BTrabalhista%2FTr%C3%A2nsito%5D.%20Resumo%3A%20%5B3%20linhas%5D.%20Prazo%2Furg%C3%AAncia%3A%20%5Bse%20houver%5D."
                   rel="noopener noreferrer"
@@ -248,14 +275,14 @@
                 <section class="about-card-section" data-reveal>
                   <span class="about-card-highlight-label">Atuação atual</span>
                   <ul class="about-card-list">
-                    <li>Integra a equipe Pacheco &amp; Reis Advogados, com foco principal em Direito do Trabalho.</li>
+                    <li>Integra a equipe Pacheco &amp; Reis Advogados, com atuação em Direito do Trabalho e Direito de Trânsito.</li>
                   </ul>
                 </section>
                 <section class="about-card-section" data-reveal>
                   <span class="about-card-highlight-label">Áreas de foco</span>
                   <ul class="about-card-list">
                     <li>Direito Trabalhista para trabalhadores e empresas.</li>
-                    <li>Direito de Trânsito em demandas complementares, quando aplicável.</li>
+                    <li>Direito de Trânsito: CNH, multas e Lei Seca.</li>
                   </ul>
                 </section>
               </div>
@@ -270,7 +297,7 @@
               </p>
             </div>
             <div class="about-page-signals" aria-label="Pontos centrais da atuação" data-reveal>
-              <span class="page-about-hero-chip">Direito Trabalhista como foco principal</span>
+              <span class="page-about-hero-chip">Direito Trabalhista e Direito de Trânsito</span>
               <span class="page-about-hero-chip">Atendimento presencial e on-line</span>
               <span class="page-about-hero-chip">Apoio institucional quando necessário</span>
             </div>
@@ -369,7 +396,7 @@
               se houver, indicação de prazo ou urgência.
             </p>
             <div class="section-actions">
-              <a
+              <a data-analytics-cta="section_cta"
                 class="btn btn-primary btn-sm"
                 href="https://wa.me/5532998342555?text=Ol%C3%A1.%20Vi%20o%20site%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o%20inicial%20sobre%20%5BTrabalhista%2FTr%C3%A2nsito%5D.%20Resumo%3A%20%5B3%20linhas%5D.%20Prazo%2Furg%C3%AAncia%3A%20%5Bse%20houver%5D."
                 rel="noopener noreferrer"
@@ -403,8 +430,8 @@
               <span class="sr-only">Rafaela Condé | Pacheco &amp; Reis Advogados</span>
             </div>
             <p class="footer-text">
-              Advogada com atuação principal em Direito Trabalhista e atendimento complementar em
-              Direito de Trânsito.
+              Advogada com atuação em Direito Trabalhista e Direito de Trânsito, para trabalhadores, motoristas e
+              empresas.
             </p>
             <p class="footer-support">
               Atendimento presencial em Juiz de Fora/MG e on-line em todo o Brasil.
@@ -416,6 +443,7 @@
               <li><a class="footer-link" href="../">Home</a></li>
               <li><a class="footer-link" href="../direito-trabalhista/">Trabalhista</a></li>
               <li><a class="footer-link" href="../direito-de-transito/">Trânsito</a></li>
+              <li><a class="footer-link" href="../artigos/">Artigos</a></li>
               <li><a class="footer-link" href="../sobre/">Sobre</a></li>
               <li><a class="footer-link" href="../#contato">Contato</a></li>
             </ul>
@@ -439,7 +467,7 @@
           </div>
           <div class="footer-column">
             <h3 class="footer-title">Contato Rápido</h3>
-            <a
+            <a data-analytics-cta="footer"
               class="footer-cta"
               href="https://wa.me/5532998342555?text=Ol%C3%A1.%20Vi%20o%20site%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o%20inicial%20sobre%20%5BTrabalhista%2FTr%C3%A2nsito%5D.%20Resumo%3A%20%5B3%20linhas%5D.%20Prazo%2Furg%C3%AAncia%3A%20%5Bse%20houver%5D."
               rel="noopener noreferrer"

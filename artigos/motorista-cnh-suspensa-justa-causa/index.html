@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta name="description" content="A CLT só permite justa causa pela perda da CNH quando há dolo do motorista. Veja a diferença entre pontos, álcool e o que cada lado deve guardar." />
+    <meta name="theme-color" content="#133E6B" />
+    <link rel="canonical" href="https://rafaelaconde.adv.br/artigos/motorista-cnh-suspensa-justa-causa/" />
+    <meta property="og:title" content="CNH suspensa dá justa causa? O que vale para motorista | Rafaela Condé" />
+    <meta property="og:description" content="A CLT só permite justa causa pela perda da CNH quando há dolo do motorista. Veja a diferença entre pontos, álcool e o que cada lado deve guardar." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://rafaelaconde.adv.br/artigos/motorista-cnh-suspensa-justa-causa/" />
+    <meta property="og:image" content="https://rafaelaconde.adv.br/assets/images/rafaela.JPG.jpeg" />
+    <meta property="og:image:alt" content="Retrato profissional da Dra. Rafaela Condé" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>CNH suspensa dá justa causa? O que vale para motorista | Rafaela Condé</title>
+    <link href="../../assets/images/favicon.png" rel="icon" type="image/png" />
+    <link rel="preload" href="../../assets/fonts/Inter/Inter-VariableFont_opsz,wght.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="../../assets/fonts/Playfair_Display/PlayfairDisplay-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin />
+    <link href="../../assets/css/styles.css?v=20261227-1" rel="stylesheet" />
+    <script>
+      (() => {
+        const GA_ID = "G-N1Q726MW35";
+        const ICONS_HREF = "https://fonts.googleapis.com/icon?family=Material+Icons+Outlined";
+        const analyticsEnabled = ["rafaelaconde.adv.br", "www.rafaelaconde.adv.br"].includes(window.location.hostname);
+        const contactPage = "article";
+        const directPositions = new Set(["header_desktop","header_mobile","hero","section_cta","article_cta","footer","mobile_fixed"]);
+        let didLoad = false;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
+        if (analyticsEnabled) window.gtag("js", new Date());
+
+        const loadDeferredThirdParties = () => {
+          if (didLoad) {
+            return;
+          }
+
+          didLoad = true;
+          const iconsLink = document.createElement("link");
+          iconsLink.rel = "stylesheet";
+          iconsLink.href = ICONS_HREF;
+          document.head.appendChild(iconsLink);
+
+          if (!analyticsEnabled || window["ga-disable-" + GA_ID] === true) return;
+          // Queue configuration before any custom event, even before gtag.js loads.
+          window.gtag("config", GA_ID, { transport_type: "beacon" });
+          const gaScript = document.createElement("script");
+          gaScript.async = true;
+          gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+          document.head.appendChild(gaScript);
+        };
+
+        const triggerLoad = () => {
+          loadDeferredThirdParties();
+          interactionEvents.forEach((eventName) => {
+            window.removeEventListener(eventName, triggerLoad, interactionOptions);
+          });
+        };
+
+        // Only fixed, allowlisted metadata; never read form values or the link URL.
+        window.trackContactIntent = (position, route) => {
+          if (!analyticsEnabled || window["ga-disable-" + GA_ID] === true) return;
+          if (!((route === "direct" && directPositions.has(position)) ||
+                (route === "form" && position === "contact_form" && contactPage === "home"))) return;
+          try {
+            triggerLoad();
+            window.gtag("event", "contact_intent", {
+              send_to: GA_ID,
+              contact_page: contactPage,
+              cta_position: position,
+              contact_route: route
+            });
+          } catch (_) {
+            // Analytics must not interrupt contact navigation.
+          }
+        };
+        document.addEventListener("click", (event) => {
+          const link = event.target instanceof Element ? event.target.closest("a[data-analytics-cta]") : null;
+          if (link) window.trackContactIntent(link.dataset.analyticsCta, "direct");
+        }, true);
+
+        const interactionEvents = ["pointerdown", "keydown", "touchstart", "scroll"];
+        const interactionOptions = { passive: true, once: true };
+        interactionEvents.forEach((eventName) => {
+          window.addEventListener(eventName, triggerLoad, interactionOptions);
+        });
+
+        if ("requestIdleCallback" in window) {
+          window.requestIdleCallback(triggerLoad, { timeout: 2500 });
+          return;
+        }
+
+        window.setTimeout(triggerLoad, 2500);
+      })();
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Motorista com CNH suspensa pode ser demitido por justa causa?",
+  "description": "A CLT só permite justa causa pela perda da CNH quando há dolo do motorista. Veja a diferença entre pontos, álcool e o que cada lado deve guardar.",
+  "inLanguage": "pt-BR",
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "image": "https://rafaelaconde.adv.br/assets/images/rafaela.JPG.jpeg",
+  "mainEntityOfPage": "https://rafaelaconde.adv.br/artigos/motorista-cnh-suspensa-justa-causa/",
+  "author": {
+    "@type": "Person",
+    "name": "Rafaela Condé",
+    "url": "https://rafaelaconde.adv.br/sobre/",
+    "jobTitle": "Advogada",
+    "identifier": "OAB/MG 243.023"
+  },
+  "publisher": {
+    "@id": "https://rafaelaconde.adv.br/#escritorio",
+    "@type": "LegalService",
+    "name": "Rafaela Condé Advogada",
+    "url": "https://rafaelaconde.adv.br/"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://rafaelaconde.adv.br/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Artigos",
+      "item": "https://rafaelaconde.adv.br/artigos/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Motorista com CNH suspensa pode ser demitido por justa causa?",
+      "item": "https://rafaelaconde.adv.br/artigos/motorista-cnh-suspensa-justa-causa/"
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="page-article">
+    <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../../" aria-label="Voltar para a página inicial">
+          <picture>
+<source
+              sizes="(max-width: 1023px) 40vw, 14rem"
+              srcset="
+                ../../assets/images/optimized/logo-light-320.webp 320w,
+                ../../assets/images/optimized/logo-light-640.webp 640w
+              "
+              type="image/webp"
+            />
+            <img
+              alt=""
+              aria-hidden="true"
+              class="brand-logo-image logo-light"
+              height="171"
+              src="../../assets/images/min-logo-horizontal-light-rc-no-bg.png"
+              width="689"
+            />
+          </picture>
+          <picture>
+<source
+              sizes="(max-width: 1023px) 40vw, 14rem"
+              srcset="
+                ../../assets/images/optimized/logo-dark-320.webp 320w,
+                ../../assets/images/optimized/logo-dark-640.webp 640w
+              "
+              type="image/webp"
+            />
+            <img
+              alt=""
+              aria-hidden="true"
+              class="brand-logo-image logo-dark"
+              height="170"
+              src="../../assets/images/min-logo-horizontal-dark-rc-no-bg.png"
+              width="700"
+            />
+          </picture>
+          <span class="sr-only">Dra. Rafaela Condé | Pacheco &amp; Reis Advogados</span>
+        </a>
+        <nav aria-label="Navegação principal" class="desktop-nav">
+          <a class="nav-link" href="../../direito-trabalhista/">Trabalhista</a>
+          <a class="nav-link" href="../../direito-de-transito/">Trânsito</a>
+          <a aria-current="page" class="nav-link" href="../../artigos/">Artigos</a>
+          <a class="nav-link" href="../../sobre/">Sobre</a>
+          <a class="nav-link" href="../../#contato">Contato</a>
+          <a
+            class="btn btn-primary btn-sm"
+            data-analytics-cta="header_desktop"
+            href="https://wa.me/5532998342555?text=Ol%C3%A1.%20Li%20o%20artigo%20sobre%20motorista%20com%20CNH%20suspensa%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o%20inicial.%20Resumo%3A%20%5B3%20linhas%5D.%20Prazo%2Furg%C3%AAncia%3A%20%5Bse%20houver%5D."
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Iniciar atendimento
+          </a>
+          <button aria-label="Alternar tema" class="theme-toggle" id="theme-toggle" type="button">
+            <span class="theme-icon theme-icon-dark" aria-hidden="true">
+              <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" /></svg>
+            </span>
+            <span class="theme-icon theme-icon-light" aria-hidden="true">
+              <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" /></svg>
+            </span>
+          </button>
+        </nav>
+        <button aria-controls="mobile-nav" aria-expanded="false" aria-label="Abrir menu de navegação" class="mobile-nav-toggle" id="mobile-nav-toggle" type="button">
+          <svg aria-hidden="true" class="icon-svg" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+      </div>
+      <nav aria-label="Navegação mobile" class="mobile-nav" id="mobile-nav">
+        <a class="mobile-nav-link" href="../../direito-trabalhista/">Trabalhista</a>
+        <a class="mobile-nav-link" href="../../direito-de-transito/">Trânsito</a>
+        <a aria-current="page" class="mobile-nav-link" href="../../artigos/">Artigos</a>
+        <a class="mobile-nav-link" href="../../sobre/">Sobre</a>
+        <a class="mobile-nav-link" href="../../#contato">Contato</a>
+        <a
+          class="btn btn-primary btn-sm mobile-nav-cta"
+          data-analytics-cta="header_mobile"
+          href="https://wa.me/5532998342555?text=Ol%C3%A1.%20Li%20o%20artigo%20sobre%20motorista%20com%20CNH%20suspensa%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o%20inicial.%20Resumo%3A%20%5B3%20linhas%5D.%20Prazo%2Furg%C3%AAncia%3A%20%5Bse%20houver%5D."
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          Iniciar atendimento
+        </a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <article>
+        <header class="page-hero article-hero">
+          <div class="container article-hero-content">
+            <nav class="legal-breadcrumb" aria-label="Você está em"><a href="../../">Início</a><span aria-hidden="true">/</span><a href="../">Artigos</a><span aria-hidden="true">/</span><span aria-current="page">Trabalho e trânsito</span></nav>
+            <h1 class="page-hero-title">Motorista com CNH suspensa pode ser demitido por justa causa?</h1>
+            <p class="article-byline">Por <a href="../../sobre/">Rafaela Condé</a>, advogada, OAB/MG 243.023. Atualizado em <time datetime="2026-12-27">27 de dezembro de 2026</time>.</p>
+          </div>
+        </header>
+        <div class="section article-section">
+          <div class="container article-body">
+            <p class="article-lead">Pode, mas não em qualquer caso. A CLT permite a justa causa quando o motorista perde a habilitação por conduta dolosa, ou seja, de propósito ou assumindo o risco. Somar pontos por descuido, em regra, não é a mesma coisa.</p>
+<h2>O que diz a CLT</h2>
+<p>O artigo 482, alínea "m", inclui entre os motivos de justa causa a perda da habilitação exigida para a profissão, quando ela resulta de conduta dolosa do empregado. A regra entrou na lei com a Reforma Trabalhista, em 2017.</p>
+<p>A palavra que decide é <strong>dolosa</strong>. Dolo é agir com intenção ou aceitar o risco do resultado. Descuido, pressa e distração são culpa, e a alínea não fala em culpa.</p>
+<div class="article-table"><table><thead><tr><th scope="col">Situação</th><th scope="col">Como costuma ser vista</th></tr></thead><tbody>
+<tr><td>Suspensão por acúmulo de pontos</td><td>Em regra, não basta para a justa causa pela alínea "m"</td></tr>
+<tr><td>Suspensão por dirigir depois de beber</td><td>Há decisão que manteve a justa causa, como a da 3ª Câmara do TRT de Santa Catarina no processo 0001138-24.2022.5.12.0017</td></tr>
+<tr><td>Processo de suspensão ainda em recurso</td><td>A penalidade ainda pode mudar, e isso pesa na análise</td></tr></tbody></table></div>
+<p>Cada caso depende das provas e do que consta no contrato.</p>
+<h2>A CNH suspensa acaba com o contrato?</h2>
+<p>Não de forma automática. Enquanto a CNH estiver suspensa, o motorista não pode dirigir. Empresa e empregado podem avaliar saídas como mudança temporária de função ou férias. Deixar o trabalhador em casa, sem salário e sem acordo, pode gerar discussão na Justiça.</p>
+<p>A empresa também pode encerrar o contrato sem justa causa, pagando todas as verbas.</p>
+<h2>O limite de pontos de quem dirige a trabalho</h2>
+<ul><li>A suspensão por pontos ocorre aos 40 pontos em 12 meses, qualquer que seja a gravidade das infrações.</li><li>Ao chegar a 30 pontos, o motorista pode fazer o curso preventivo de reciclagem. Concluído o curso, esses pontos deixam de contar. A opção só pode ser usada uma vez a cada 12 meses.</li></ul>
+<h2>Se você é motorista</h2>
+<ul><li>Consulte seus pontos todo mês.</li><li>Não perca o prazo de defesa das multas nem do processo de suspensão. As etapas estão em <a href="../cnh-suspensa-minas-gerais/">CNH suspensa em Minas Gerais</a>.</li><li>Guarde escalas, ordens de serviço e mensagens com prazos de entrega. Elas ajudam a mostrar como a infração aconteceu.</li><li>Não dirija com a CNH suspensa, mesmo que peçam. Isso pode levar à cassação.</li></ul>
+<h2>Se você é empresa</h2>
+<ul><li>Preveja em contrato ou regulamento a consulta periódica à CNH.</li><li>Apure os fatos e registre tudo antes de aplicar uma punição.</li><li>Avalie outra função enquanto o processo de trânsito corre.</li><li>Verifique se as metas de entrega são possíveis dentro do limite de velocidade.</li></ul>
+<p>Uma justa causa aplicada sem prova pode ser revertida, e a empresa passa a dever as verbas da dispensa sem justa causa.</p>
+            <aside class="article-cta">
+              <h2>Orientação para o seu caso</h2>
+              <p>Para um primeiro contato, basta um resumo em três linhas e a data limite, se houver. O atendimento é presencial em Juiz de Fora ou on-line.</p>
+              <a class="btn btn-primary" data-analytics-cta="article_cta" href="https://wa.me/5532998342555?text=Ol%C3%A1.%20Li%20o%20artigo%20sobre%20motorista%20com%20CNH%20suspensa%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o%20inicial.%20Resumo%3A%20%5B3%20linhas%5D.%20Prazo%2Furg%C3%AAncia%3A%20%5Bse%20houver%5D." rel="noopener noreferrer" target="_blank">Falar com a Dra. Rafaela</a>
+              <p class="article-cta-more"><a href="../../direito-trabalhista/">Ver o atendimento em Direito Trabalhista</a></p>
+            </aside>
+            <h2 class="article-sources-title">Fontes</h2>
+            <ul class="article-sources"><li><a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm" rel="noopener noreferrer" target="_blank">CLT, arts. 235-B e 482, alínea m</a></li><li><a href="https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm" rel="noopener noreferrer" target="_blank">Código de Trânsito Brasileiro, art. 261, § 5º a § 7º</a></li></ul>
+            <p class="article-note">Este texto é informativo e não substitui a análise do seu caso. Leis e prazos podem mudar. Confira sempre a data que está na sua notificação.</p>
+          </div>
+        </div>
+      </article>
+      <section class="section section-contrast article-list-section">
+        <div class="container">
+          <header class="section-header section-header-left compact">
+            <p class="section-kicker">Artigos</p>
+            <h2 class="section-title">Leia também</h2>
+          </header>
+          <ul class="article-cards">
+            <li class="article-card">
+              <a class="article-card-link" href="../cnh-suspensa-minas-gerais/">
+                <span class="article-card-area">Trânsito</span>
+                <h3 class="article-card-title">CNH suspensa em Minas Gerais: prazos, recursos e o que fazer</h3>
+                <p class="article-card-text">Quantos pontos suspendem a CNH, quais são os prazos de recurso no Detran-MG e se é possível dirigir enquanto o recurso é analisado.</p>
+                <span class="article-card-more" aria-hidden="true">Ler artigo</span>
+              </a>
+            </li>
+            <li class="article-card">
+              <a class="article-card-link" href="../prazo-pagamento-rescisao/">
+                <span class="article-card-area">Trabalhista</span>
+                <h3 class="article-card-title">Fui demitido: qual é o prazo do acerto e o que devo receber</h3>
+                <p class="article-card-text">A empresa tem até 10 dias depois do fim do contrato para pagar o acerto. Veja o que entra em cada tipo de desligamento e o que fazer se atrasar.</p>
+                <span class="article-card-more" aria-hidden="true">Ler artigo</span>
+              </a>
+            </li>
+          </ul>
+          <p class="article-list-more"><a href="../">Ver todos os artigos</a></p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-brand-logo">
+              <img alt="" aria-hidden="true" class="footer-logo-image" src="../../assets/images/min-logo-center-dark-rc-no-bg.png" />
+              <span class="sr-only">Rafaela Condé | Pacheco &amp; Reis Advogados</span>
+            </div>
+            <p class="footer-text">
+              Advogada com atuação em Direito Trabalhista e Direito de Trânsito, para trabalhadores, motoristas e
+              empresas.
+            </p>
+            <p class="footer-support">
+              Atendimento presencial em Juiz de Fora/MG e on-line em todo o Brasil.
+            </p>
+          </div>
+          <div class="footer-column">
+            <h3 class="footer-title">Navegação</h3>
+            <ul class="footer-list">
+              <li><a class="footer-link" href="../../">Home</a></li>
+              <li><a class="footer-link" href="../../direito-trabalhista/">Trabalhista</a></li>
+              <li><a class="footer-link" href="../../direito-de-transito/">Trânsito</a></li>
+              <li><a class="footer-link" href="../../artigos/">Artigos</a></li>
+              <li><a class="footer-link" href="../../sobre/">Sobre</a></li>
+              <li><a class="footer-link" href="../../#contato">Contato</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3 class="footer-title">Institucional</h3>
+            <ul class="footer-list">
+              <li>
+                <a
+                  class="footer-link"
+                  href="https://pachecoereis.adv.br/"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  Pacheco &amp; Reis Advogados (institucional)
+                </a>
+              </li>
+              <li><a class="footer-link" href="../../politica-de-privacidade/">Política de Privacidade</a></li>
+              <li><a class="footer-link" href="../../termos-de-uso/">Termos de Uso</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3 class="footer-title">Contato Rápido</h3>
+            <a
+              class="footer-cta"
+              data-analytics-cta="footer"
+              href="https://wa.me/5532998342555?text=Ol%C3%A1.%20Li%20o%20artigo%20sobre%20motorista%20com%20CNH%20suspensa%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o%20inicial.%20Resumo%3A%20%5B3%20linhas%5D.%20Prazo%2Furg%C3%AAncia%3A%20%5Bse%20houver%5D."
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              WhatsApp: (32) 99834-2555
+            </a>
+            <a class="footer-cta" href="mailto:rafaela@pachecoereis.adv.br">
+              E-mail: rafaela@pachecoereis.adv.br
+            </a>
+            <a
+              class="footer-cta footer-cta-social"
+              href="https://www.instagram.com/adv.rafaelaconde/"
+              aria-label="Instagram profissional da Dra. Rafaela Condé, @adv.rafaelaconde"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <span class="footer-cta-icon-wrap" aria-hidden="true">
+                <svg class="footer-cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+                  <circle cx="12" cy="12" r="4.1" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </span>
+              <span class="footer-cta-copy">
+                <span class="footer-cta-label">Instagram</span>
+                <span class="footer-cta-meta">@adv.rafaelaconde</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 Rafaela Condé | Pacheco &amp; Reis Advogados - Todos os direitos reservados.</p>
+          <div class="footer-meta">
+            <span>Rua Batista de Oliveira, 1164 - Sala 203, Juiz de Fora - MG</span>
+            <span class="footer-credit">Site por <a href="https://rotazerozero.com.br/presenca-digital/advocacia/" target="_blank" rel="noopener">ROTA ZERO ZERO</a></span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <a
+      aria-label="Falar no WhatsApp com a Dra. Rafaela"
+      class="mobile-whatsapp-cta"
+      data-analytics-cta="mobile_fixed"
+      href="https://wa.me/5532998342555?text=Ol%C3%A1.%20Li%20o%20artigo%20sobre%20motorista%20com%20CNH%20suspensa%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o%20inicial.%20Resumo%3A%20%5B3%20linhas%5D.%20Prazo%2Furg%C3%AAncia%3A%20%5Bse%20houver%5D."
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      <svg
+        aria-hidden="true"
+        class="mobile-whatsapp-cta-icon"
+        fill="none"
+        viewBox="0 0 24 24"
+      >
+        <path
+          d="M19.11 4.89A9.43 9.43 0 0 0 12.39 2C7.13 2 2.86 6.27 2.86 11.53c0 1.68.44 3.33 1.28 4.78L2 22l5.86-2.09a9.5 9.5 0 0 0 4.53 1.15h.01c5.26 0 9.53-4.27 9.53-9.53 0-2.55-.99-4.94-2.82-6.64Zm-6.72 14.56h-.01a7.9 7.9 0 0 1-4.02-1.1l-.29-.17-3.48 1.24 1.27-3.39-.19-.31a7.87 7.87 0 0 1-1.22-4.19c0-4.35 3.54-7.89 7.9-7.89 2.11 0 4.09.82 5.58 2.31a7.82 7.82 0 0 1 2.31 5.58c0 4.35-3.54 7.89-7.85 7.89Zm4.33-5.91c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.23-.62.77-.76.93-.14.16-.29.18-.53.06-.24-.12-1.02-.37-1.94-1.19-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.01-.37.11-.49.11-.11.24-.29.36-.43.12-.14.16-.24.24-.39.08-.16.04-.31-.02-.43-.06-.12-.54-1.31-.74-1.79-.19-.46-.39-.4-.54-.4h-.46c-.16 0-.43.06-.65.31-.22.24-.85.83-.85 2.02s.87 2.34.99 2.5c.12.16 1.69 2.58 4.1 3.61.57.25 1.02.39 1.37.5.58.19 1.1.16 1.52.1.46-.07 1.43-.58 1.63-1.15.2-.57.2-1.05.14-1.15-.05-.1-.21-.16-.45-.27Z"
+          fill="currentColor"
+        />
+      </svg>
+      <span class="mobile-whatsapp-cta-label">Falar no WhatsApp com a Dra. Rafaela</span>
+    </a>
+
+    <script defer src="../../assets/js/main.js?v=20261124-1"></script>
+  </body>
+</html>
