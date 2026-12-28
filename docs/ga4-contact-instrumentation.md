@@ -26,3 +26,10 @@
 - Prévia/localhost: nenhum envio à propriedade real por essas páginas. Teste de envio real requer domínio permitido e sessão de teste controlada (sem dados reais); usar Tag Assistant/DebugView ou propriedade de teste autorizada.
 - Verificar navegação, layout, cache do JS, ausência de erros no console. Confirmar evento no GA4 antes de considerar mensuração operacional.
 - Limite: revisão estática pelo conector GitHub; não houve execução em navegador, consulta nova ao GA4 ou confirmação de recebimento. Não aprovar merge até concluir os testes.
+
+## Ampliação (27/12/2026)
+- `contact_page` ganhou os valores labor_law (Direito Trabalhista), about (Sobre), articles_index (lista de artigos) e article (cada artigo). O artigo específico aparece em `page_location`, que o GA4 já coleta.
+- `cta_position` ganhou article_cta, o botão no fim de cada artigo.
+- Nessas páginas a tag também passa a carregar só em rafaelaconde.adv.br e www.rafaelaconde.adv.br.
+- Política de Privacidade e Termos de Uso continuam sem o evento.
+- Continua pendente confirmar o recebimento no DebugView do GA4 depois da publicação.

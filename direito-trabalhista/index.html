@@ -41,15 +41,18 @@
       type="font/ttf"
       crossorigin
     />
-    <link href="../assets/css/styles.css?v=20261219-1" rel="stylesheet" />
+    <link href="../assets/css/styles.css?v=20261227-1" rel="stylesheet" />
     <script>
       (() => {
         const GA_ID = "G-N1Q726MW35";
         const ICONS_HREF = "https://fonts.googleapis.com/icon?family=Material+Icons+Outlined";
+        const analyticsEnabled = ["rafaelaconde.adv.br", "www.rafaelaconde.adv.br"].includes(window.location.hostname);
+        const contactPage = "labor_law";
+        const directPositions = new Set(["header_desktop","header_mobile","hero","section_cta","footer","mobile_fixed"]);
         let didLoad = false;
         window.dataLayer = window.dataLayer || [];
         window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
-        window.gtag("js", new Date());
+        if (analyticsEnabled) window.gtag("js", new Date());
 
         const loadDeferredThirdParties = () => {
           if (didLoad) {
@@ -62,12 +65,12 @@
           iconsLink.href = ICONS_HREF;
           document.head.appendChild(iconsLink);
 
+          if (!analyticsEnabled || window["ga-disable-" + GA_ID] === true) return;
+          // Queue configuration before any custom event, even before gtag.js loads.
+          window.gtag("config", GA_ID, { transport_type: "beacon" });
           const gaScript = document.createElement("script");
           gaScript.async = true;
           gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
-          gaScript.onload = () => {
-            window.gtag("config", GA_ID, { transport_type: "beacon" });
-          };
           document.head.appendChild(gaScript);
         };
 
@@ -77,6 +80,28 @@
             window.removeEventListener(eventName, triggerLoad, interactionOptions);
           });
         };
+
+        // Only fixed, allowlisted metadata; never read form values or the link URL.
+        window.trackContactIntent = (position, route) => {
+          if (!analyticsEnabled || window["ga-disable-" + GA_ID] === true) return;
+          if (!((route === "direct" && directPositions.has(position)) ||
+                (route === "form" && position === "contact_form" && contactPage === "home"))) return;
+          try {
+            triggerLoad();
+            window.gtag("event", "contact_intent", {
+              send_to: GA_ID,
+              contact_page: contactPage,
+              cta_position: position,
+              contact_route: route
+            });
+          } catch (_) {
+            // Analytics must not interrupt contact navigation.
+          }
+        };
+        document.addEventListener("click", (event) => {
+          const link = event.target instanceof Element ? event.target.closest("a[data-analytics-cta]") : null;
+          if (link) window.trackContactIntent(link.dataset.analyticsCta, "direct");
+        }, true);
 
         const interactionEvents = ["pointerdown", "keydown", "touchstart", "scroll"];
         const interactionOptions = { passive: true, once: true };
@@ -96,7 +121,8 @@
       {
         "@context": "https://schema.org",
         "@type": "LegalService",
-        "name": "Rafaela Conde Advogada",
+        "@id": "https://rafaelaconde.adv.br/#escritorio",
+        "name": "Rafaela Condé Advogada",
         "url": "https://rafaelaconde.adv.br/direito-trabalhista/",
         "image": "https://rafaelaconde.adv.br/assets/images/rafaela.JPG.jpeg",
         "sameAs": ["https://www.instagram.com/adv.rafaelaconde/"],
@@ -238,9 +264,10 @@
         <nav aria-label="Navegação principal" class="desktop-nav">
           <a class="nav-link" href="../direito-trabalhista/">Trabalhista</a>
           <a class="nav-link" href="../direito-de-transito/">Trânsito</a>
+          <a class="nav-link" href="../artigos/">Artigos</a>
           <a class="nav-link" href="../sobre/">Sobre</a>
           <a class="nav-link" href="../#contato">Contato</a>
-          <a
+          <a data-analytics-cta="header_desktop"
             class="btn btn-primary btn-sm"
             href="https://wa.me/5532998342555?text=Ol%C3%A1.%20Vi%20a%20p%C3%A1gina%20de%20Direito%20Trabalhista%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o%20inicial.%20Resumo%3A%20%5B3%20linhas%5D.%20Registros%2Fdocumentos%3A%20%5Bponto%2C%20rescis%C3%A3o%20ou%20outros%2C%20se%20houver%5D.%20Prazo%2Furg%C3%AAncia%3A%20%5Bse%20houver%5D."
             rel="noopener noreferrer"
@@ -271,9 +298,10 @@
       <nav aria-label="Navegação mobile" class="mobile-nav" id="mobile-nav">
         <a class="mobile-nav-link" href="../direito-trabalhista/">Trabalhista</a>
         <a class="mobile-nav-link" href="../direito-de-transito/">Trânsito</a>
+        <a class="mobile-nav-link" href="../artigos/">Artigos</a>
         <a class="mobile-nav-link" href="../sobre/">Sobre</a>
         <a class="mobile-nav-link" href="../#contato">Contato</a>
-        <a
+        <a data-analytics-cta="header_mobile"
           class="btn btn-primary btn-sm mobile-nav-cta"
           href="https://wa.me/5532998342555?text=Ol%C3%A1.%20Vi%20a%20p%C3%A1gina%20de%20Direito%20Trabalhista%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o%20inicial.%20Resumo%3A%20%5B3%20linhas%5D.%20Registros%2Fdocumentos%3A%20%5Bponto%2C%20rescis%C3%A3o%20ou%20outros%2C%20se%20houver%5D.%20Prazo%2Furg%C3%AAncia%3A%20%5Bse%20houver%5D."
           rel="noopener noreferrer"
@@ -300,7 +328,7 @@
                 Juiz de Fora/MG e on-line em todo o Brasil.
               </p>
               <div class="hero-actions">
-                <a
+                <a data-analytics-cta="hero"
                   class="btn btn-lg hero-primary-cta"
                   href="https://wa.me/5532998342555?text=Ol%C3%A1.%20Vi%20a%20p%C3%A1gina%20de%20Direito%20Trabalhista%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o%20inicial.%20Resumo%3A%20%5B3%20linhas%5D.%20Registros%2Fdocumentos%3A%20%5Bponto%2C%20rescis%C3%A3o%20ou%20outros%2C%20se%20houver%5D.%20Prazo%2Furg%C3%AAncia%3A%20%5Bse%20houver%5D."
                   rel="noopener noreferrer"
@@ -536,7 +564,7 @@
             <p class="page-service-process-cta-text">
               Ficou com dúvida sobre qual caminho é melhor para o seu caso?
             </p>
-            <a
+            <a data-analytics-cta="section_cta"
               class="btn btn-primary btn-lg page-service-process-cta-link"
               href="https://wa.me/5532998342555?text=Ol%C3%A1.%20Vi%20a%20p%C3%A1gina%20de%20Direito%20Trabalhista%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o%20inicial.%20Resumo%3A%20%5B3%20linhas%5D.%20Registros%2Fdocumentos%3A%20%5Bponto%2C%20rescis%C3%A3o%20ou%20outros%2C%20se%20houver%5D.%20Prazo%2Furg%C3%AAncia%3A%20%5Bse%20houver%5D."
               rel="noopener noreferrer"
@@ -545,6 +573,42 @@
               Falar agora pelo WhatsApp
             </a>
           </div>
+        </div>
+      </section>
+
+      <section class="section section-soft article-list-section">
+        <div class="container">
+          <header class="section-header section-header-left compact">
+            <p class="section-kicker">Artigos</p>
+            <h2 class="section-title">Acerto, FGTS e justa causa: entenda antes de decidir</h2>
+          </header>
+          <ul class="article-cards">
+            <li class="article-card">
+              <a class="article-card-link" href="../artigos/prazo-pagamento-rescisao/">
+                <span class="article-card-area">Trabalhista</span>
+                <h3 class="article-card-title">Fui demitido: qual é o prazo do acerto e o que devo receber</h3>
+                <p class="article-card-text">A empresa tem até 10 dias depois do fim do contrato para pagar o acerto. Veja o que entra em cada tipo de desligamento e o que fazer se atrasar.</p>
+                <span class="article-card-more" aria-hidden="true">Ler artigo</span>
+              </a>
+            </li>
+            <li class="article-card">
+              <a class="article-card-link" href="../artigos/rescisao-indireta-salario-fgts-atrasado/">
+                <span class="article-card-area">Trabalhista</span>
+                <h3 class="article-card-title">Salário atrasado ou FGTS sem depósito: quando cabe a rescisão indireta</h3>
+                <p class="article-card-text">A falta de depósito do FGTS pode justificar a rescisão indireta, segundo o TST. Veja o que você recebe, o que reunir e os cuidados antes de sair.</p>
+                <span class="article-card-more" aria-hidden="true">Ler artigo</span>
+              </a>
+            </li>
+            <li class="article-card">
+              <a class="article-card-link" href="../artigos/motorista-cnh-suspensa-justa-causa/">
+                <span class="article-card-area">Trabalho e trânsito</span>
+                <h3 class="article-card-title">Motorista com CNH suspensa pode ser demitido por justa causa?</h3>
+                <p class="article-card-text">A CLT só permite justa causa pela perda da CNH quando há dolo do motorista. Veja a diferença entre pontos, álcool e o que cada lado deve guardar.</p>
+                <span class="article-card-more" aria-hidden="true">Ler artigo</span>
+              </a>
+            </li>
+          </ul>
+          <p class="article-list-more"><a href="../artigos/">Ver todos os artigos</a></p>
         </div>
       </section>
 
@@ -748,7 +812,7 @@
               prints para uma análise inicial mais rápida.
             </p>
             <div class="section-actions">
-              <a
+              <a data-analytics-cta="section_cta"
                 class="btn btn-primary btn-sm btn-topic-pulse"
                 href="https://wa.me/5532998342555?text=Ol%C3%A1.%20Vi%20a%20p%C3%A1gina%20de%20Direito%20Trabalhista%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o%20inicial.%20Resumo%3A%20%5B3%20linhas%5D.%20Registros%2Fdocumentos%3A%20%5Bponto%2C%20rescis%C3%A3o%20ou%20outros%2C%20se%20houver%5D.%20Prazo%2Furg%C3%AAncia%3A%20%5Bse%20houver%5D."
                 rel="noopener noreferrer"
@@ -771,8 +835,8 @@
               <span class="sr-only">Rafaela Condé | Pacheco &amp; Reis Advogados</span>
             </div>
             <p class="footer-text">
-              Advogada com atuação principal em Direito Trabalhista e atendimento complementar em
-              Direito de Trânsito.
+              Advogada com atuação em Direito Trabalhista e Direito de Trânsito, para trabalhadores, motoristas e
+              empresas.
             </p>
             <p class="footer-support">
               Atendimento presencial em Juiz de Fora/MG e on-line em todo o Brasil.
@@ -784,6 +848,7 @@
               <li><a class="footer-link" href="../">Home</a></li>
               <li><a class="footer-link" href="../direito-trabalhista/">Trabalhista</a></li>
               <li><a class="footer-link" href="../direito-de-transito/">Trânsito</a></li>
+              <li><a class="footer-link" href="../artigos/">Artigos</a></li>
               <li><a class="footer-link" href="../sobre/">Sobre</a></li>
               <li><a class="footer-link" href="../#contato">Contato</a></li>
             </ul>
@@ -807,7 +872,7 @@
           </div>
           <div class="footer-column">
             <h3 class="footer-title">Contato Rápido</h3>
-            <a
+            <a data-analytics-cta="footer"
               class="footer-cta"
               href="https://wa.me/5532998342555?text=Ol%C3%A1.%20Vi%20o%20site%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o%20inicial%20sobre%20%5BTrabalhista%2FTr%C3%A2nsito%5D.%20Resumo%3A%20%5B3%20linhas%5D.%20Prazo%2Furg%C3%AAncia%3A%20%5Bse%20houver%5D."
               rel="noopener noreferrer"
@@ -849,7 +914,7 @@
       </div>
     </footer>
 
-    <a
+    <a data-analytics-cta="mobile_fixed"
       aria-label="Falar no WhatsApp com a Dra. Rafaela"
       class="mobile-whatsapp-cta"
       href="https://wa.me/5532998342555?text=Ol%C3%A1.%20Vi%20a%20p%C3%A1gina%20de%20Direito%20Trabalhista%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o%20inicial.%20Resumo%3A%20%5B3%20linhas%5D.%20Registros%2Fdocumentos%3A%20%5Bponto%2C%20rescis%C3%A3o%20ou%20outros%2C%20se%20houver%5D.%20Prazo%2Furg%C3%AAncia%3A%20%5Bse%20houver%5D."
